@@ -13,18 +13,43 @@ export const CameraViewfinder = forwardRef<HTMLVideoElement, CameraViewfinderPro
     useEffect(() => {
       if (!active) return;
       let stream: MediaStream | null = null;
+      let cancelled = false;
+
       (async () => {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { width: 640, height: 480, frameRate: { ideal: 30 } },
-          audio: false,
-        });
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: 640, height: 480, frameRate: { ideal: 30 } },
+            audio: false,
+          });
+        } catch (err) {
+          if (!cancelled) console.error('camera init', err);
+          return;
+        }
+        if (cancelled) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
         const video = videoRef.current;
-        if (!video) return;
+        if (!video) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
         video.srcObject = stream;
-        await video.play();
-        onReady?.(video);
-      })().catch((err) => console.error('camera init', err));
+        try {
+          await video.play();
+        } catch (err) {
+          // StrictMode double-mount cancels the first play() before resolving.
+          // Other AbortError causes (tab switch, etc.) are also harmless here.
+          if ((err as DOMException)?.name !== 'AbortError') {
+            if (!cancelled) console.error('camera play', err);
+          }
+          return;
+        }
+        if (!cancelled) onReady?.(video);
+      })();
+
       return () => {
+        cancelled = true;
         stream?.getTracks().forEach((t) => t.stop());
       };
     }, [active, onReady, videoRef]);
