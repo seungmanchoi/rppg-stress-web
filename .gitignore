@@ -19,3 +19,6 @@ frontend/dist/
 
 # Local
 *.log
+
+# TypeScript
+*.tsbuildinfo
