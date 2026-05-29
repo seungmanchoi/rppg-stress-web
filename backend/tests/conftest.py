@@ -13,8 +13,8 @@ def synthetic_rr_steady() -> np.ndarray:
 def synthetic_rr_relaxed() -> np.ndarray:
     """Variable RR intervals around 850ms with breathing modulation (high HRV / relaxed)."""
     rng = np.random.default_rng(43)
-    base = 850.0 + 40.0 * np.sin(np.linspace(0, 6 * np.pi, 60))
-    return base + rng.normal(0, 8.0, size=60)
+    base = 850.0 + 60.0 * np.sin(np.linspace(0, 6 * np.pi, 60))
+    return base + rng.normal(0, 22.0, size=60)
 
 
 @pytest.fixture

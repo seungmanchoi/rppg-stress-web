@@ -15,7 +15,7 @@ def test_rmssd_steady_signal_high_stress(synthetic_rr_steady):
 def test_rmssd_relaxed_signal_low_stress(synthetic_rr_relaxed):
     m = compute_rmssd(synthetic_rr_relaxed)
     assert m.value is not None
-    assert m.value > 10.0
+    assert m.value > 25.0
     assert m.score is not None
     assert m.score < 70.0
     assert m.category in {"calm", "normal", "moderate"}

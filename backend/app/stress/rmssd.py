@@ -14,8 +14,8 @@ def compute_rmssd(rr_ms: np.ndarray) -> RmssdMetric:
     diffs = np.diff(rr_ms)
     rmssd = float(np.sqrt(np.mean(diffs**2)))
 
-    # Higher RMSSD (better HRV) = lower stress score
-    score = float(np.clip(100.0 - rmssd * 4.5, 0.0, 100.0))
+    log_v = math.log(max(rmssd, 1.0))
+    score = float(np.clip(100.0 - (log_v - 2.5) * 50.0, 0.0, 100.0))
 
     if score < 30:
         category = "calm"
