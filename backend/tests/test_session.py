@@ -43,6 +43,19 @@ def fake_engine():
     return FakeEngine()
 
 
+def test_manager_acquires_then_blocks():
+    from app.session.manager import SessionManager
+
+    mgr = SessionManager(engine_factory=lambda: FakeEngine())
+    session = mgr.acquire(mode="realtime", sr=30, duration=30.0)
+    assert session is not None
+    session.start()
+    assert mgr.acquire(mode="realtime", sr=30, duration=30.0) is None
+    session.finalize()
+    mgr.release()
+    assert mgr.acquire(mode="realtime", sr=30, duration=30.0) is not None
+
+
 def test_session_initial_state(fake_engine):
     s = MeasurementSession(mode="realtime", engine=fake_engine, sr=30, duration=30.0)
     assert s.status == "idle"
