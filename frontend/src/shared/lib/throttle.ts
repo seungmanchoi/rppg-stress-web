@@ -10,5 +10,5 @@ export function rafThrottle<T extends (...args: never[]) => void>(fn: T): T {
         if (lastArgs) fn(...(lastArgs as Parameters<T>));
       });
     }
-  }) as T;
+  }) as unknown as T;
 }
