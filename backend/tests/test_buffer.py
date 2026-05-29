@@ -1,5 +1,3 @@
-import numpy as np
-import pytest
 
 from app.rppg.buffer import BvpBuffer
 
