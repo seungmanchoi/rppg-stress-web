@@ -8,10 +8,10 @@ export default defineConfig({
     alias: { '@': path.resolve(__dirname, 'src') },
   },
   server: {
-    port: 5173,
+    port: 5174,
     proxy: {
-      '/ws': { target: 'ws://localhost:8000', ws: true, changeOrigin: true },
-      '/api': { target: 'http://localhost:8000', changeOrigin: true },
+      '/ws': { target: 'ws://localhost:8001', ws: true, changeOrigin: true },
+      '/api': { target: 'http://localhost:8001', changeOrigin: true },
     },
   },
   test: {

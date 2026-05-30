@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     min_acceptable_fps: int = 24
     sqi_floor: float = 0.3
     face_lost_grace_s: float = 5.0
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5173", "http://localhost:5174"]
 
 
 settings = Settings()
